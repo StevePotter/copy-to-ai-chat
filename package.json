@@ -1,0 +1,87 @@
+{
+  "name": "copy-to-llm",
+  "displayName": "Copy to LLM",
+  "description": "Copy/paste that gives precise context to AI",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.116.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copy-to-llm.copyWithReference",
+        "title": "Copy with Reference"
+      },
+      {
+        "command": "copy-to-llm.richCopyWithReference",
+        "title": "Rich Copy with Reference"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "copy-to-llm.copyWithReference",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "copy-to-llm.copyWithReference",
+          "group": "9_cutcopypaste@4",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "copy-to-llm.richCopyWithReference",
+          "group": "9_cutcopypaste@5",
+          "when": "editorTextFocus"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Copy to LLM",
+      "properties": {
+        "copyToLLM.followDefinition": {
+          "type": "boolean",
+          "default": false,
+          "description": "For identifiers, follow LSP to the definition location rather than the usage site"
+        },
+        "copyToLLM.useRelativePath": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use path relative to workspace root"
+        },
+        "copyToLLM.contextLines": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Lines of surrounding code to include above and below the selection"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.116.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
